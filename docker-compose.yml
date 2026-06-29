@@ -1,0 +1,65 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: tccprototype-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  api:
+    build:
+      context: .
+      dockerfile: src/TccPrototype.Api/Dockerfile
+    container_name: tccprototype-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      CentralNode__BaseUrl: http://central:8080
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: guest
+      RabbitMq__Password: guest
+      RabbitMq__VirtualHost: /
+    ports:
+      - "8090:8080"
+    depends_on:
+      - rabbitmq
+      - central
+
+  api-2:
+    build:
+      context: .
+      dockerfile: src/TccPrototype.Api/Dockerfile
+    container_name: tccprototype-api-2
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      CentralNode__BaseUrl: http://central:8080
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: guest
+      RabbitMq__Password: guest
+      RabbitMq__VirtualHost: /
+    ports:
+      - "8091:8080"
+    depends_on:
+      - rabbitmq
+      - central
+
+  central:
+    build:
+      context: .
+      dockerfile: src/TccPrototype.CentralHost/Dockerfile
+    container_name: tccprototype-central
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Blockchain: Data Source=/data/blockchain-v3.db
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: guest
+      RabbitMq__Password: guest
+      RabbitMq__VirtualHost: /
+    volumes:
+      - ./src/TccPrototype.Infrastructure/Data:/data
+    ports:
+      - "8081:8080"
+    depends_on:
+      - rabbitmq

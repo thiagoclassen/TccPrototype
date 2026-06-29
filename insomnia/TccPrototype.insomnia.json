@@ -1,0 +1,342 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-06-24T00:00:00.000Z",
+  "__export_source": "codex",
+  "resources": [
+    {
+      "_id": "wrk_tccprototype",
+      "_type": "workspace",
+      "name": "TccPrototype",
+      "description": "Requests for the blockchain document prototype"
+    },
+    {
+      "_id": "env_tccprototype",
+      "_type": "environment",
+      "parentId": "wrk_tccprototype",
+      "name": "Local",
+      "data": {
+        "worker_base_url": "http://localhost:8090",
+        "worker2_base_url": "http://localhost:8091",
+        "central_base_url": "http://localhost:8081"
+      }
+    },
+    {
+      "_id": "fld_worker",
+      "_type": "request_group",
+      "_parentId": "wrk_tccprototype",
+      "parentId": "wrk_tccprototype",
+      "name": "Worker API"
+    },
+    {
+      "_id": "req_worker_insert_file",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "Insert File",
+      "method": "POST",
+      "url": "{{ worker_base_url }}/files",
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          {
+            "id": "file",
+            "name": "file",
+            "type": "file",
+            "fileName": "sample.txt",
+            "value": ""
+          }
+        ]
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_worker_get_file",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "Get File Metadata",
+      "method": "GET",
+      "url": "{{ worker_base_url }}/files/:fileId"
+    },
+    {
+      "_id": "req_worker_file_history",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "File History",
+      "method": "GET",
+      "url": "{{ worker_base_url }}/files/:fileId/history"
+    },
+    {
+      "_id": "req_worker_update_file",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "Update File",
+      "method": "PUT",
+      "url": "{{ worker_base_url }}/files/:fileId",
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          {
+            "id": "file",
+            "name": "file",
+            "type": "file",
+            "fileName": "sample-updated.txt",
+            "value": ""
+          }
+        ]
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_worker_download_file",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "Download File",
+      "method": "GET",
+      "url": "{{ worker_base_url }}/files/:fileId/versions/:version/content"
+    },
+    {
+      "_id": "req_worker_current_block",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "Current Block",
+      "method": "GET",
+      "url": "{{ worker_base_url }}/blocks/current"
+    },
+    {
+      "_id": "req_worker_get_block",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "Get Block",
+      "method": "GET",
+      "url": "{{ worker_base_url }}/blocks/:blockNumber"
+    },
+    {
+      "_id": "req_worker_chain",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "List Chain",
+      "method": "GET",
+      "url": "{{ worker_base_url }}/blocks/chain"
+    },
+    {
+      "_id": "req_worker_chain_validate",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "Validate Chain",
+      "method": "GET",
+      "url": "{{ worker_base_url }}/blocks/chain/validate"
+    },
+    {
+      "_id": "req_worker_seal",
+      "_type": "request",
+      "parentId": "fld_worker",
+      "name": "Seal Block",
+      "method": "POST",
+      "url": "{{ worker_base_url }}/blocks/seal"
+    },
+    {
+      "_id": "fld_worker_2",
+      "_type": "request_group",
+      "_parentId": "wrk_tccprototype",
+      "parentId": "wrk_tccprototype",
+      "name": "Worker API 2"
+    },
+    {
+      "_id": "req_worker2_insert_file",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "Insert File",
+      "method": "POST",
+      "url": "{{ worker2_base_url }}/files",
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          {
+            "id": "file",
+            "name": "file",
+            "type": "file",
+            "fileName": "sample.txt",
+            "value": ""
+          }
+        ]
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_worker2_get_file",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "Get File Metadata",
+      "method": "GET",
+      "url": "{{ worker2_base_url }}/files/:fileId"
+    },
+    {
+      "_id": "req_worker2_file_history",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "File History",
+      "method": "GET",
+      "url": "{{ worker2_base_url }}/files/:fileId/history"
+    },
+    {
+      "_id": "req_worker2_update_file",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "Update File",
+      "method": "PUT",
+      "url": "{{ worker2_base_url }}/files/:fileId",
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          {
+            "id": "file",
+            "name": "file",
+            "type": "file",
+            "fileName": "sample-updated.txt",
+            "value": ""
+          }
+        ]
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_worker2_download_file",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "Download File",
+      "method": "GET",
+      "url": "{{ worker2_base_url }}/files/:fileId/versions/:version/content"
+    },
+    {
+      "_id": "req_worker2_current_block",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "Current Block",
+      "method": "GET",
+      "url": "{{ worker2_base_url }}/blocks/current"
+    },
+    {
+      "_id": "req_worker2_get_block",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "Get Block",
+      "method": "GET",
+      "url": "{{ worker2_base_url }}/blocks/:blockNumber"
+    },
+    {
+      "_id": "req_worker2_chain",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "List Chain",
+      "method": "GET",
+      "url": "{{ worker2_base_url }}/blocks/chain"
+    },
+    {
+      "_id": "req_worker2_chain_validate",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "Validate Chain",
+      "method": "GET",
+      "url": "{{ worker2_base_url }}/blocks/chain/validate"
+    },
+    {
+      "_id": "req_worker2_seal",
+      "_type": "request",
+      "parentId": "fld_worker_2",
+      "name": "Seal Block",
+      "method": "POST",
+      "url": "{{ worker2_base_url }}/blocks/seal"
+    },
+    {
+      "_id": "fld_central",
+      "_type": "request_group",
+      "_parentId": "wrk_tccprototype",
+      "parentId": "wrk_tccprototype",
+      "name": "Central Node"
+    },
+    {
+      "_id": "req_central_chain",
+      "_type": "request",
+      "parentId": "fld_central",
+      "name": "List Chain",
+      "method": "GET",
+      "url": "{{ central_base_url }}/blocks/chain"
+    },
+    {
+      "_id": "req_central_chain_validate",
+      "_type": "request",
+      "parentId": "fld_central",
+      "name": "Validate Chain",
+      "method": "GET",
+      "url": "{{ central_base_url }}/blocks/chain/validate"
+    },
+    {
+      "_id": "req_central_current_block",
+      "_type": "request",
+      "parentId": "fld_central",
+      "name": "Current Block",
+      "method": "GET",
+      "url": "{{ central_base_url }}/blocks/current"
+    },
+    {
+      "_id": "req_central_get_block",
+      "_type": "request",
+      "parentId": "fld_central",
+      "name": "Get Block",
+      "method": "GET",
+      "url": "{{ central_base_url }}/blocks/:blockNumber"
+    },
+    {
+      "_id": "req_central_get_file",
+      "_type": "request",
+      "parentId": "fld_central",
+      "name": "Get File Metadata",
+      "method": "GET",
+      "url": "{{ central_base_url }}/files/:fileId"
+    },
+    {
+      "_id": "req_central_file_history",
+      "_type": "request",
+      "parentId": "fld_central",
+      "name": "File History",
+      "method": "GET",
+      "url": "{{ central_base_url }}/files/:fileId/history"
+    },
+    {
+      "_id": "req_central_download_file",
+      "_type": "request",
+      "parentId": "fld_central",
+      "name": "Download File",
+      "method": "GET",
+      "url": "{{ central_base_url }}/files/:fileId/versions/:version/content"
+    },
+    {
+      "_id": "req_central_seal",
+      "_type": "request",
+      "parentId": "fld_central",
+      "name": "Seal Block",
+      "method": "POST",
+      "url": "{{ central_base_url }}/blocks/seal"
+    }
+  ]
+}
